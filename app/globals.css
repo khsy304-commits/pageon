@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #07070E;
+  --bg-secondary: #0C0C1A;
+  --bg-card: #0F0F1F;
+  --border-dark: #1C1C35;
+  --font-inter: 'Inter', sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: #F8FAFC;
+  --font-sans: var(--font-inter);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-primary);
+  color: #F8FAFC;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #07070E; }
+::-webkit-scrollbar-thumb { background: #1E3A8A; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #2563EB; }
+
+* { -webkit-tap-highlight-color: transparent; }
+
+:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.06); }
+}
+
+.animate-glow { animation: glow-pulse 5s ease-in-out infinite; }
+
+.btn-glow {
+  box-shadow: 0 0 28px rgba(37,99,235,0.45), 0 0 60px rgba(37,99,235,0.12);
+  transition: box-shadow 0.3s ease;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 40px rgba(37,99,235,0.65), 0 0 80px rgba(37,99,235,0.22);
+}
+
+/* Perspective grid scrolling toward viewer */
+@keyframes grid-scroll {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 80px; }
+}
+.animate-grid-scroll { animation: grid-scroll 3s linear infinite; }
+
+/* Orbit rings */
+@keyframes orbit-cw  { to { transform: rotate(360deg); } }
+@keyframes orbit-ccw { to { transform: rotate(-360deg); } }
+.animate-orbit-cw   { animation: orbit-cw  22s linear infinite; }
+.animate-orbit-ccw  { animation: orbit-ccw 16s linear infinite; }
+.animate-orbit-slow { animation: orbit-cw  32s linear infinite; }
+
+/* Horizontal scan line */
+@keyframes scan {
+  0%   { top: 0%; opacity: 0; }
+  5%   { opacity: 0.6; }
+  95%  { opacity: 0.3; }
+  100% { top: 100%; opacity: 0; }
+}
+.animate-scan { animation: scan 7s ease-in-out infinite; }
+
+.card-glow {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card-glow:hover {
+  box-shadow: 0 0 0 1px rgba(37,99,235,0.5), 0 0 40px rgba(37,99,235,0.08);
+  border-color: rgba(37,99,235,0.5) !important;
+}
